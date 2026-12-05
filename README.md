@@ -32,7 +32,7 @@ Then open http://localhost:8000.
 2. "Add new site" → "Import an existing project" → GitHub → pick `learn-hebrew`.
 3. Branch: the repository's branch. Leave the build command empty (`netlify.toml` already sets
    the publish folder to the root). Deploy.
-4. Site configuration → "Change site name" → `naucihebrejski`. The site is then at
+4. Project overview → "Customize" → "Manage project name and cover image" → `naucihebrejski`. The site is then at
    https://naucihebrejski.netlify.app.
 
 Every push to the branch publishes the site again.
