@@ -26,24 +26,14 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
-## Publish it (GitHub Pages + naucihebrejski.com)
+## Publish it (GitHub Pages, free)
 
-The `CNAME` file already holds the domain `naucihebrejski.com`.
+Repository Settings → Pages → Source "Deploy from a branch", pick the branch and folder
+`/ (root)`, Save. After a minute or two the site is live at
+https://rade-crypto.github.io/learn-hebrew/.
 
-1. GitHub: repository Settings → Pages → Source "Deploy from a branch", pick the branch and
-   folder `/ (root)`, Save. Under "Custom domain" enter `naucihebrejski.com` and Save.
-2. At the domain registrar, add these DNS records:
-
-   | Type | Name | Value |
-   | --- | --- | --- |
-   | A | `@` | `185.199.108.153` |
-   | A | `@` | `185.199.109.153` |
-   | A | `@` | `185.199.110.153` |
-   | A | `@` | `185.199.111.153` |
-   | CNAME | `www` | `rade-crypto.github.io` |
-
-   Remove any other A, AAAA or CNAME records on `@` and `www` (for example a parking page).
-3. When GitHub shows the DNS check as passed, tick "Enforce HTTPS" on the same Pages screen.
+To use your own domain later, add a `CNAME` file holding the domain, enter it under
+"Custom domain" on the same Pages screen, and point the domain's DNS at GitHub Pages.
 
 ## Editing the log
 
