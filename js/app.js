@@ -13,15 +13,12 @@
       cols: { d: "Datum", a: "Aktivnost", b: "Biblijski hebrejski", n: "Beleške" },
       title: "Kako sam naučio hebrejski za 9 meseci",
       desc: "Dnevnik učenja hebrejskog od nule do tečnog nivoa za 9 meseci: šta sam radio svakog dana, na šta sam se fokusirao svaki mesec i resursi koje sam koristio.",
-      longest: "Najduži dan",
       approx: "oko",
       noTime: "vreme nije zapisano",
-      open: "Otvori u dnevniku",
-      log: "Dnevnik",
+      open: "Prikaži u kalendaru",
       bib: "Biblijski hebrejski",
       note: "Beleška",
       cal: "Kalendar učenja: 13 meseci, od juna 2025. do juna 2026.",
-      nf: "sr-Latn",
     },
     en: {
       months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
@@ -31,15 +28,12 @@
       cols: { d: "Date", a: "Activity", b: "Biblical Hebrew", n: "Notes" },
       title: "How I learned Hebrew in 9 months",
       desc: "A log of learning Hebrew from zero to fluency in 9 months: what I did every day, what I focused on each month, and the resources I used.",
-      longest: "Longest day",
       approx: "about",
       noTime: "time not logged",
-      open: "Open in the log",
-      log: "Log",
+      open: "Show in the calendar",
       bib: "Biblical Hebrew",
       note: "Note",
       cal: "Study calendar: 13 months, June 2025 to June 2026.",
-      nf: "en",
     },
   };
 
@@ -73,25 +67,9 @@
 
   const byDay = new Map();
   for (const mo of LOG) for (const r of mo.rows) if (r.d >= START) byDay.set(r.d, r);
-  const studied = [...byDay.values()].filter((r) => r.a || r.b);
-  const peakDay = studied.reduce((a, r) => ((r.h || 0) > (a.h || 0) ? r : a), studied[0]);
   const totals = LOG.map(monthTotal);
   const peakMonth = Math.max(...totals.filter((t) => t != null));
 
-  // ---------- key figures ----------
-  function renderStats() {
-    let best = 0, run = 0, prev = null;
-    for (const r of studied) {
-      const t = Date.UTC(...parts(r.d).map((v, i) => (i === 1 ? v - 1 : v)));
-      run = prev !== null && t - prev === 864e5 ? run + 1 : 1;
-      best = Math.max(best, run);
-      prev = t;
-    }
-    const first9 = LOG.filter((mo) => mo.m <= "2026-03").reduce((s, mo) => s + (monthTotal(mo) || 0), 0);
-    $("#st-streak").textContent = best;
-    $("#st-hours").textContent = `${new Intl.NumberFormat(L().nf).format(Math.floor(first9))} h`;
-    $("#st-peak").textContent = fmtH(peakMonth);
-  }
 
   // ---------- heatmap ----------
   function renderHeat() {
@@ -123,12 +101,10 @@
   }
 
   function renderReadout() {
-    const r = byDay.get(picked) || peakDay;
-    if (!r) return;
-    const isPeak = !picked;
+    const r = byDay.get(picked);
+    if (!r) { $("#readout").innerHTML = ""; return; }
     const wd = L().wdFull[weekday(r.d)];
     let h = `<div class="ro-top">`;
-    if (isPeak) h += `<span class="tag">${esc(L().longest)}:</span>`;
     h += `<b>${esc(fmtDate(r.d))}</b><span class="tag">${esc(wd)}</span>`;
     h += r.h == null ? `<span class="tag">${esc(L().noTime)}</span>` : `<span class="h">≈ ${esc(fmtH(r.h))}</span>`;
     h += `<a class="ro-open" href="#log" data-open="${r.d}">${esc(L().open)} →</a></div>`;
@@ -198,14 +174,6 @@
     if (opts.focus && tab) tab.focus();
   }
 
-  function renderChips() {
-    document.querySelectorAll(".chip[data-log]").forEach((a) => {
-      const i = LOG.findIndex((x) => x.m === a.dataset.log);
-      if (i < 0) return;
-      const t = totals[i];
-      a.textContent = `${L().log}: ${monthName(a.dataset.log)}${t == null ? "" : ` · ${fmtH(t)}`}`;
-    });
-  }
 
   // ---------- language ----------
   function setLang(l, save) {
@@ -223,12 +191,10 @@
         if (u.searchParams.has("lang")) { u.searchParams.set("lang", lang); history.replaceState(null, "", u); }
       } catch (e) {}
     }
-    renderStats();
     renderHeat();
     renderReadout();
     renderTabs();
     renderTable();
-    renderChips();
   }
 
   // ---------- events ----------
@@ -266,10 +232,6 @@
   $("#prev").addEventListener("click", () => { const i = LOG.findIndex((x) => x.m === cur); if (LOG[i - 1]) openMonth(LOG[i - 1].m); });
   $("#next").addEventListener("click", () => { const i = LOG.findIndex((x) => x.m === cur); if (LOG[i + 1]) openMonth(LOG[i + 1].m); });
 
-  document.querySelectorAll(".chip[data-log]").forEach((a) => a.addEventListener("click", (e) => {
-    e.preventDefault();
-    openMonth(a.dataset.log, { scroll: true });
-  }));
 
   setLang(lang, false);
 }
