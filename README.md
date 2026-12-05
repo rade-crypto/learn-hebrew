@@ -26,16 +26,24 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
-## Publish it (Netlify, free)
+## Publish it (GitHub Pages + naucihebrejski.com)
 
-1. Sign in at https://app.netlify.com with the GitHub account.
-2. "Add new site" → "Import an existing project" → GitHub → pick `learn-hebrew`.
-3. Branch: the repository's branch. Leave the build command empty (`netlify.toml` already sets
-   the publish folder to the root). Deploy.
-4. Project overview → "Customize" → "Manage project name and cover image" → `naucihebrejski`. The site is then at
-   https://naucihebrejski.netlify.app.
+The `CNAME` file already holds the domain `naucihebrejski.com`.
 
-Every push to the branch publishes the site again.
+1. GitHub: repository Settings → Pages → Source "Deploy from a branch", pick the branch and
+   folder `/ (root)`, Save. Under "Custom domain" enter `naucihebrejski.com` and Save.
+2. At the domain registrar, add these DNS records:
+
+   | Type | Name | Value |
+   | --- | --- | --- |
+   | A | `@` | `185.199.108.153` |
+   | A | `@` | `185.199.109.153` |
+   | A | `@` | `185.199.110.153` |
+   | A | `@` | `185.199.111.153` |
+   | CNAME | `www` | `rade-crypto.github.io` |
+
+   Remove any other A, AAAA or CNAME records on `@` and `www` (for example a parking page).
+3. When GitHub shows the DNS check as passed, tick "Enforce HTTPS" on the same Pages screen.
 
 ## Editing the log
 
