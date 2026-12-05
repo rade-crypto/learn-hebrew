@@ -26,14 +26,16 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
-## Publish it (GitHub Pages, free)
+## Publish it (Netlify, free)
 
-Repository Settings → Pages → Source "Deploy from a branch", pick the branch and folder
-`/ (root)`, Save. After a minute or two the site is live at
-https://rade-crypto.github.io/learn-hebrew/.
+1. Sign in at https://app.netlify.com with the GitHub account.
+2. "Add new site" → "Import an existing project" → GitHub → pick `learn-hebrew`.
+3. Branch: the repository's branch. Leave the build command empty (`netlify.toml` already sets
+   the publish folder to the root). Deploy.
+4. Site configuration → "Change site name" → `naucihebrejski`. The site is then at
+   https://naucihebrejski.netlify.app.
 
-To use your own domain later, add a `CNAME` file holding the domain, enter it under
-"Custom domain" on the same Pages screen, and point the domain's DNS at GitHub Pages.
+Every push to the branch publishes the site again.
 
 ## Editing the log
 
